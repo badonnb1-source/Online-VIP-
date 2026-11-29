@@ -21,13 +21,14 @@ body{background:#f0f2f5;color:#333;display:flex;justify-content:center}
 .section{padding:22px}
 .card{background:#f9fafb;border:1px solid #e5e7eb;border-radius:14px;padding:18px;margin-bottom:18px}
 .card h3{font-size:19px;margin-bottom:10px;color:#1e3c72}
-input,select,textarea{width:100%;padding:14px;margin:9px 0;border:1px solid #ccc;border-radius:10px;font-size:16px}
+input,select{width:100%;padding:14px;margin:9px 0;border:1px solid #ccc;border-radius:10px;font-size:16px}
 button{width:100%;padding:14px;background:#2a5298;color:#fff;border:none;border-radius:10px;font-size:17px;font-weight:bold;cursor:pointer;margin-top:10px}
 button:disabled{opacity:.6;cursor:not-allowed}
 button.btn-green{background:#10b981}
 button.btn-red{background:#ef4444;margin-top:16px}
 button.btn-gray{background:#6b7280}
 button.btn-telegram{background:#0088cc}
+button.btn-link{background:transparent;color:#2a5298;font-size:15px;padding:8px;margin-top:4px;text-decoration:underline;box-shadow:none}
 .task-item{display:flex;justify-content:space-between;align-items:center;background:#fff;padding:14px;border-radius:10px;border:1px solid #eee;margin-top:12px}
 .task-btn{width:auto;padding:10px 18px;font-size:15px;margin:0}
 .hidden{display:none!important}
@@ -42,7 +43,6 @@ button.btn-telegram{background:#0088cc}
 @keyframes blink{50%{opacity:.3}}
 .err-box{background:#fee2e2;color:#991b1b;padding:12px;border-radius:8px;font-size:14px;margin-top:8px;display:none}
 .ok-box{background:#dcfce7;color:#166534;padding:12px;border-radius:8px;font-size:14px;margin-top:8px;display:none}
-.info-box{background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;padding:12px;border-radius:8px;font-size:14px;margin-top:8px}
 .lock-msg{background:#fff3cd;border:1px solid #ffcc00;padding:14px;border-radius:10px;font-size:15px;text-align:center;margin-top:15px;margin-bottom:15px}
 .badge-pending{background:#fef08a;color:#854d0e;padding:5px 12px;border-radius:20px;font-size:13px;font-weight:bold}
 .badge-approved{background:#bbf7d0;color:#166534;padding:5px 12px;border-radius:20px;font-size:13px;font-weight:bold}
@@ -51,11 +51,6 @@ button.btn-telegram{background:#0088cc}
 .rank{width:34px;height:34px;border-radius:50%;background:#2a5298;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:15px}
 .rank-1{background:#f59e0b}.rank-2{background:#9ca3af}.rank-3{background:#b45309}
 .pay-item{background:#fff;padding:14px;border-radius:10px;border:1px solid #e5e7eb;margin-top:12px;font-size:15px}
-.chat-box{background:#fff;border:1px solid #ddd;border-radius:10px;height:260px;overflow-y:auto;padding:12px;margin:10px 0;display:flex;flex-direction:column;gap:10px}
-.msg-user{align-self:flex-end;background:#2a5298;color:#fff;padding:10px 14px;border-radius:12px 12px 2px 12px;max-width:80%;font-size:15px}
-.msg-admin{align-self:flex-start;background:#e5e7eb;color:#111;padding:10px 14px;border-radius:12px 12px 12px 2px;max-width:80%;font-size:15px}
-.msg-time{font-size:11px;opacity:.7;margin-top:3px;display:block}
-/* ❌ ERROR MARKING */
 .input-error{border:2px solid #ef4444 !important;background:#fef2f2 !important;box-shadow:0 0 0 3px #fecaca}
 .input-ok{border:2px solid #10b981 !important;background:#f0fdf4 !important}
 .field-msg{font-size:14px;margin:-4px 0 8px 2px;display:none;font-weight:600}
@@ -73,179 +68,34 @@ button.btn-telegram{background:#0088cc}
 <div id="notifPanel" class="notif-panel hidden"><div style="display:flex;justify-content:space-between;align-items:center"><h3>🔔 Notifications</h3><button onclick="toggleNotif()" style="width:auto;background:#eee;color:#333;padding:6px 12px;margin:0">X</button></div><div id="notifList"></div><button onclick="enablePush()" style="background:#10b981">Enable Push Notifications</button></div>
 </div>
 
-<!-- AUTH SECTION -->
 <div id="auth-section" class="section">
 <div class="card"><h3 id="auth-title">Create New Account</h3>
-<p style="font-size:15px;color:#666">Welcome! Create an account to start earning. 1 Device = 1 Account for Registration.</p>
+<p style="font-size:15px;color:#666">Welcome! Registration is required. Without Registration, Login will NOT work. Without Login, you cannot enter inside.</p>
 <input type="text" id="name-input" placeholder="Your Full Name" oninput="checkField(this)"><div id="msg-name-input" class="field-msg"></div>
 <input type="email" id="email-input" placeholder="Email Address" oninput="checkField(this)"><div id="msg-email-input" class="field-msg"></div>
 <input type="password" id="password-input" placeholder="Password (Min 6 Characters)" oninput="checkField(this)"><div id="msg-password-input" class="field-msg"></div>
 <input type="text" id="ref-input" placeholder="Referral Code (Optional)">
 <div id="errBox" class="err-box"></div><div id="okBox" class="ok-box"></div>
 <button id="auth-submit-btn" onclick="handleAuth()">Register</button>
+<button id="forgot-btn" class="btn-link hidden" onclick="forgotPassword()">Forgot Password? Click Here</button>
 <p style="text-align:center;margin-top:14px;font-size:16px"><span id="auth-toggle-text">Already have an account?</span> <a href="javascript:void(0)" onclick="toggleAuthMode();return false;" style="color:#2a5298;font-weight:bold">Login</a></p></div>
 
-<div class="lock-msg">🔒 Locked - Please Register or Login First<br>Login to access Earn, Withdraw, Live Chat & My Account.</div>
+<div id="forgot-box" class="card hidden"><h3>🔑 Forgot Password</h3><p style="font-size:15px;color:#666">Enter your Email. We will send a reset link to your Email.</p>
+<input type="email" id="forgot-email" placeholder="Enter Your Email"><div id="msg-forgot-email" class="field-msg"></div>
+<button class="btn-green" onclick="sendForgotPassword()">Send Reset Link</button>
+<button class="btn-gray" onclick="closeForgot()">Back to Login</button></div>
 
-<!-- COMPANY DETAILS - SAME TO SAME -->
-<div class="card"><h3>🏢 Company Details</h3>
+<div class="lock-msg">🔒 LOCKED - Login Required<br>Without Registration, Login will NOT work.<br>Without Login, You CANNOT enter Earn / Withdraw / Refer / Leaderboard / My Account.</div>
+
+<!-- ===== COMPANY DETAILS - BIG + UNIQUE ===== -->
+<div class="card"><h3>🏢 Company Details - About Us</h3>
 <div class="profile-row"><span>Company Name</span><b>Global Cash Rewards Ltd.</b></div>
-<div class="profile-row"><span>Registration No</span><b>GCR-2025-8841</b></div>
+<div class="profile-row"><span>Brand Name</span><b>GCR - Global Cash Rewards</b></div>
 <div class="profile-row"><span>Founded</span><b>2025</b></div>
-<div class="profile-row"><span>Active Users</span><b>50,000+ Worldwide</b></div>
-<div class="profile-row"><span>Total Paid Out</span><b>$25,000+ USD</b></div>
-<div class="profile-row"><span>Payment Processing</span><b>Within 24 Hours</b></div>
-<div class="profile-row"><span>Minimum Withdraw</span><b>$2.00 USD</b></div>
+<div class="profile-row"><span>Head Office</span><b>Dhaka, Bangladesh</b></div>
+<div class="profile-row"><span>Business Type</span><b>Micro-Task & Reward Platform</b></div>
+<div class="profile-row"><span>Working Hours</span><b>9 AM - 11 PM (Everyday)</b></div>
 <div class="profile-row"><span>Support Team ID</span><b>576719280</b></div>
-<p style="font-size:14px;color:#666;margin-top:8px">Global Cash Rewards is a verified micro-task and reward network. All withdrawals are reviewed and processed within 24 hours.</p></div>
+<p style="font-size:14px;color:#666;margin-top:10px">Global Cash Rewards is a micro-task platform. Users earn by completing tasks, surveys and referrals. This is a Demo / Learning project. Please add your real business info below before launching for real users.</p></div>
 
-<!-- SUPPORT TEAM - SAME TO SAME -->
-<div class="card"><h3>🎧 Support Team</h3>
-<div class="profile-row"><span>Support Team ID</span><b style="color:#2a5298">576719280</b></div>
-<p style="font-size:15px;color:#666;margin-top:6px">Need help with account or payment? Contact our Support Team using ID <b>576719280</b>.</p>
-<button class="btn-telegram" onclick="window.open('https://t.me/nhearncash','_blank')">📱 Telegram Support - @nhearncash</button>
-<button class="btn-gray" onclick="copySupportId()">📋 Copy Support ID (576719280)</button></div>
-
-<div class="card"><h3>❓ FAQ</h3><p style="font-size:15px"><b>Q: When will I get payment?</b><br><span style="color:#666">A: Within 24 hours. Check My Account > Payment History.</span></p><br><p style="font-size:15px"><b>Q: Minimum Withdraw?</b><br><span style="color:#666">A: Only $2.00</span></p><br><p style="font-size:15px"><b>Q: How many accounts per device?</b><br><span style="color:#666">A: 1 Device = 1 Account.</span></p></div>
-<div class="card"><h3>📜 Terms & Privacy</h3><p style="font-size:14px;color:#666">1. 1 Device = 1 Account<br>2. Fake Account / VPN will block your Account<br>3. Never share your Password. Admin never asks for Password.</p></div>
-</div>
-
-<!-- DASHBOARD SECTION -->
-<div id="dashboard-section" class="section hidden">
-
-<!-- EARN TAB - SAME TO SAME -->
-<div id="view-earn">
-<div class="card"><h3>Daily Check-in Bonus</h3><p style="font-size:15px;color:#555">Login daily and collect your bonus.</p><button class="btn-green" onclick="claimDailyBonus()">Claim Bonus (+$0.05)</button></div>
-<div class="card" style="text-align:center"><p style="font-size:15px;color:#666"><span class="live-dot"></span><b>LIVE NEWS</b></p><p id="newsBox" style="font-size:16px;margin-top:8px">Loading news...</p></div>
-<div class="card"><h3>Micro Tasks & Surveys</h3>
-<div class="task-item"><div><strong style="font-size:16px">Watch YouTube Video</strong><div style="font-size:14px;color:#10b981">Reward: $0.02</div></div><button class="task-btn" onclick="completeTask(0.02,'YouTube')">Do Task</button></div>
-<div class="task-item"><div><strong style="font-size:16px">CPX Research Survey</strong><div style="font-size:14px;color:#10b981">Reward: Up to $0.50</div></div><button class="task-btn" onclick="completeTask(0.10,'CPX Survey')">Start</button></div>
-<div class="task-item"><div><strong style="font-size:16px">Visit Website</strong><div style="font-size:14px;color:#10b981">Reward: $0.01</div></div><button class="task-btn" onclick="completeTask(0.01,'Visit')">Visit</button></div></div>
-<div class="card"><h3>💬 Live Chat</h3><div class="chat-box" id="chatBox"><div class="msg-admin">Hello! How can we help you?<span class="msg-time">Support Team</span></div></div><input type="text" id="chat-input" placeholder="Type your message..."><button class="btn-green" onclick="sendChat()">Send Message</button></div>
-<div class="card"><h3>💬 Support - Need Help?</h3><button class="btn-telegram" onclick="window.open('https://t.me/nhearncash','_blank')">📱 Telegram - @nhearncash</button></div>
-<div class="card"><h3>🏢 Company Details</h3><div class="profile-row"><span>Company</span><b>Global Cash Rewards</b></div><div class="profile-row"><span>Total Paid</span><b>$25,000+</b></div><div class="profile-row"><span>Payment Time</span><b>Within 24 Hours</b></div><div class="profile-row"><span>Support</span><b>@nhearncash</b></div></div></div>
-
-<!-- WITHDRAW TAB -->
-<div id="view-withdraw" class="hidden"><div class="card"><h3>Withdraw Money</h3><p style="font-size:14px;color:#666">Minimum Withdraw: $2.00</p>
-<select id="withdraw-method"><option>Bkash</option><option>Nagad</option><option>Binance (USDT)</option><option>PayPal</option></select>
-<input type="text" id="withdraw-account" placeholder="Account Number or Email" oninput="checkField(this)"><div id="msg-withdraw-account" class="field-msg"></div>
-<input type="number" id="withdraw-amount" placeholder="Amount ($ USD)" step="0.1" oninput="checkField(this)"><div id="msg-withdraw-amount" class="field-msg"></div>
-<button class="btn-green" onclick="requestWithdraw()">Send Withdraw Request</button></div>
-<div class="card"><h3>📋 My Withdraw History</h3><div id="withdrawHistory"><p style="font-size:15px;color:#666">No withdraw yet.</p></div></div></div>
-
-<!-- REFER TAB -->
-<div id="view-refer" class="hidden"><div class="card"><h3>Refer Your Friends</h3><p style="font-size:15px;color:#555">Share your referral code:</p>
-<input type="text" id="my-ref-code" readonly style="font-weight:bold;text-align:center;background:#eef2f6">
-<button onclick="copyRefCode()">Copy Code</button><p style="font-size:14px;text-align:center;margin-top:10px">Your Referrals: <b id="ref-count">0</b></p></div></div>
-
-<!-- LEADERBOARD TAB -->
-<div id="view-leaderboard" class="hidden"><div class="card"><h3>🏆 Leaderboard - Top Earners</h3><p style="font-size:14px;color:#666">Top 10 users with highest earnings.</p><div id="leaderList"><p style="font-size:15px;color:#666">Loading...</p></div></div></div>
-
-<!-- MY ACCOUNT TAB -->
-<div id="view-account" class="hidden"><div class="card"><h3>👤 My Account</h3>
-<div class="profile-row"><span>Full Name</span><b id="acc-name">-</b></div>
-<div class="profile-row"><span>Email</span><b id="acc-email">-</b></div>
-<div class="profile-row"><span>Device ID</span><b id="acc-device" style="font-size:13px">-</b></div>
-<div class="profile-row"><span>Referral Code</span><b id="acc-code" style="color:#2a5298">-</b></div>
-<div class="profile-row"><span>Current Balance</span><b id="acc-balance" style="color:#10b981">$0.00</b></div>
-<div class="profile-row"><span>Total Earned</span><b id="acc-earned">$0.00</b></div>
-<div class="profile-row"><span>Total Withdrawn</span><b id="acc-withdrawn">$0.00</b></div>
-<div class="profile-row"><span>Member Since</span><b id="acc-joined">-</b></div></div>
-<div class="card"><h3>💰 Payment History - My Account</h3><div id="paymentHistory"><p style="font-size:15px;color:#666">No payment yet.</p></div></div>
-<div class="card"><h3>Account Settings</h3><input type="text" id="edit-name" placeholder="Update Your Name" oninput="checkField(this)"><div id="msg-edit-name" class="field-msg"></div><button onclick="updateName()">Update Name</button><button class="btn-gray" onclick="resetPassword()">Reset Password (Email)</button></div>
-<div class="card"><h3>💬 Support</h3><button class="btn-telegram" onclick="window.open('https://t.me/nhearncash','_blank')">📱 Telegram Support - @nhearncash</button></div>
-<button class="btn-red" onclick="logout()">Logout</button></div>
-</div>
-</div>
-
-<div id="bottomNav" class="bottom-nav hidden">
-<button id="tab-earn" class="active" onclick="switchTab('earn')"><span>💰</span>Earn</button>
-<button id="tab-withdraw" onclick="switchTab('withdraw')"><span>💳</span>Withdraw</button>
-<button id="tab-refer" onclick="switchTab('refer')"><span>👥</span>Refer</button>
-<button id="tab-leaderboard" onclick="switchTab('leaderboard')"><span>🏆</span>Leaderboard</button>
-<button id="tab-account" onclick="switchTab('account')"><span>👤</span>My Account</button>
-</div>
-
-<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
-<script>
-function showErr(msg){const e=document.getElementById('errBox');e.innerText=msg;e.style.display='block';document.getElementById('okBox').style.display='none';}
-function showOk(msg){const e=document.getElementById('okBox');e.innerText=msg;e.style.display='block';document.getElementById('errBox').style.display='none';}
-function hideMsg(){document.getElementById('errBox').style.display='none';document.getElementById('okBox').style.display='none';}
-function isValidEmail(email){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);}
-function safeNum(v,def){const n=parseFloat(v);return isNaN(n)?def:n;}
-function getDeviceId(){try{let id=localStorage.getItem('gcr_device_id');if(!id){id='DEV-'+Date.now().toString(36)+'-'+Math.random().toString(36).substring(2,8).toUpperCase();localStorage.setItem('gcr_device_id',id);}return id;}catch(e){return 'DEV-BROWSER-'+navigator.userAgent.length;}}
-const DEVICE_ID=getDeviceId();
-const firebaseConfig={apiKey:"AIzaSyAgGJl-0jc4qED36RjYjLJ_1-UHVpmmEIE",authDomain:"globalcashrewards-de405.firebaseapp.com",databaseURL:"https://globalcashrewards-de405-default-rtdb.firebaseio.com",projectId:"globalcashrewards-de405",storageBucket:"globalcashrewards-de405.firebasestorage.app",messagingSenderId:"316931015642",appId:"1:316931015642:web:296e8fc5e47b4a8da176e3",measurementId:"G-7P81H9D89T"};
-try{firebase.initializeApp(firebaseConfig);}catch(e){}
-const auth=firebase.auth();const db=firebase.database();
-let isRegisterMode=true,currentUser=null,currentBalance=0,userData={},isBusy=false;
-let notifications=[{title:"Welcome Bonus",text:"Welcome! Claim your daily bonus."},{title:"New Task Available",text:"New YouTube task added. Earn $0.02 now."}];
-function setMsg(id,txt,type){const m=document.getElementById('msg-'+id);if(!m) return;m.innerText=txt;m.className='field-msg show '+type;}
-function clearMarkOne(id){try{const el=document.getElementById(id);el.classList.remove('input-error','input-ok');const m=document.getElementById('msg-'+id);if(m){m.className='field-msg';m.innerText='';}}catch(e){}}
-function clearAllMarks(){['name-input','email-input','password-input','withdraw-account','withdraw-amount','edit-name'].forEach(clearMarkOne);hideMsg();}
-function markError(id,msg){clearMarkOne(id);try{const el=document.getElementById(id);el.classList.add('input-error');el.focus();}catch(e){} setMsg(id,'❌ '+msg,'err'); if(msg) showErr('❌ '+msg);}
-function markOk(id,msg){clearMarkOne(id);try{document.getElementById(id).classList.add('input-ok');}catch(e){} if(msg) setMsg(id,'✅ '+msg,'ok');}
-function checkField(el){const id=el.id;const v=(el.value||'').trim();if(!v){clearMarkOne(id);return;} if(id==='email-input'){if(isValidEmail(v)) markOk(id,'Email looks good'); else markError(id,'Email is wrong! Example: name@gmail.com');} if(id==='password-input'){if(v.length>=6) markOk(id,'Password is OK'); else markError(id,'Password too short! Need 6+ characters');} if(id==='name-input'){if(v.length>=2) markOk(id,'Name is OK'); else markError(id,'Name too short! Need 2+ characters');} if(id==='withdraw-account'){if(v.length>=5) markOk(id,'Account number looks good'); else markError(id,'Account number too short! Need 5+ digits');} if(id==='withdraw-amount'){if(safeNum(v,0)>=2) markOk(id,'Amount is OK'); else markError(id,'Minimum withdraw is $2.00');} if(id==='edit-name'){if(v.length>=2) markOk(id,'Name is OK'); else markError(id,'Name too short!');}}
-function renderNotif(){try{document.getElementById('notifList').innerHTML=notifications.map(n=>`<div class="notif-item"><b>${n.title}</b><br>${n.text}</div>`).join('');}catch(e){}}
-renderNotif();
-function toggleNotif(){if(!currentUser){alert("Please Register / Login First!");return;}document.getElementById('notifPanel').classList.toggle('hidden');document.getElementById('bellDot').style.display='none';}
-function enablePush(){try{if("Notification" in window){Notification.requestPermission().then(p=>{if(p==="granted"){alert("Notifications Enabled!");}});}}catch(e){}}
-function pushNotif(t,txt){notifications.unshift({title:t,text:txt});renderNotif();try{document.getElementById('bellDot').style.display='block';}catch(e){}}
-function copySupportId(){try{navigator.clipboard.writeText('576719280');alert("Support ID Copied: 576719280");}catch(e){alert("Support ID: 576719280");}}
-function loadAdminNotifications(){try{db.ref('admin_notifications').limitToLast(10).on('value',snap=>{const admin=[];snap.forEach(c=>{admin.push(c.val());});if(admin.length){notifications=admin.reverse().concat(notifications);renderNotif();document.getElementById('bellDot').style.display='block';}});}catch(e){}}
-function loadLiveNews(){if(!currentUser) return;db.ref('admin_live_news').on('value',snap=>{const data=snap.val();let titles=[];if(data){Object.values(data).forEach(v=>{if(typeof v==="string"&&v.trim()) titles.push(v);});} if(!titles.length) titles=["Welcome to Global Cash Rewards! Complete tasks and earn daily.","Join Telegram @nhearncash for latest updates."];document.getElementById('newsText').innerText="🔴 LIVE • "+titles.join("  •  ");document.getElementById('newsBox').innerText=titles[0];});}
-function switchTab(t){if(!currentUser){alert("Please Register / Login First!");return;}['earn','withdraw','refer','leaderboard','account'].forEach(x=>{document.getElementById('view-'+x).classList.toggle('hidden',x!==t);document.getElementById('tab-'+x).classList.toggle('active',x===t);});if(t==='leaderboard') loadLeaderboard();if(t==='withdraw'||t==='account') loadPaymentHistory();window.scrollTo({top:0,behavior:'smooth'});}
-function toggleAuthMode(){clearAllMarks();isRegisterMode=!isRegisterMode;document.getElementById('auth-title').innerText=isRegisterMode?"Create New Account":"Login";document.getElementById('auth-submit-btn').innerText=isRegisterMode?"Register":"Login";document.getElementById('name-input').classList.toggle('hidden',!isRegisterMode);document.getElementById('ref-input').classList.toggle('hidden',!isRegisterMode);document.getElementById('auth-toggle-text').innerText=isRegisterMode?"Already have an account?":"Don't have an account?";}
-async function handleAuth(){
-if(isBusy) return;clearAllMarks();
-try{
-const email=(document.getElementById('email-input').value||"").trim().toLowerCase();
-const password=(document.getElementById('password-input').value||"").trim();
-const name=(document.getElementById('name-input').value||"").trim();
-const referredBy=(document.getElementById('ref-input').value||"").trim().toUpperCase();
-if(!email){markError('email-input','Email is empty! Please enter your Email');return;}
-if(!isValidEmail(email)){markError('email-input','Email is wrong! Example: name@gmail.com');return;}
-if(!password){markError('password-input','Password is empty! Please enter Password');return;}
-if(password.length<6){markError('password-input','Password too short! Need 6+ characters');return;}
-if(isRegisterMode && !name){markError('name-input','Name is empty! Please enter your Name');return;}
-if(isRegisterMode && name.length<2){markError('name-input','Name too short! Need 2+ characters');return;}
-if(!navigator.onLine){showErr("❌ No Internet! Turn on Internet and try again.");return;}
-const btn=document.getElementById('auth-submit-btn');btn.disabled=true;btn.innerText="Please wait...";isBusy=true;
-if(isRegisterMode){
-const devSnap=await db.ref('devices/'+DEVICE_ID).once('value');
-if(devSnap.exists()){showErr("❌ This device already has 1 account! Please Login with your old account.");markError('email-input','This device already has an account - Please Login');btn.disabled=false;btn.innerText="Register";isBusy=false;return;}
-const cred=await auth.createUserWithEmailAndPassword(email,password);
-const uid=cred.user.uid;const myCode="GCR"+uid.substring(0,5).toUpperCase();
-await db.ref('users/'+uid).set({name:name,email:email,balance:0,totalEarned:0,totalWithdrawn:0,referrals:0,referralCode:myCode,referredBy:referredBy||"none",deviceId:DEVICE_ID,lastDailyBonus:"",joined:new Date().toLocaleDateString()});
-await db.ref('devices/'+DEVICE_ID).set({uid:uid,email:email,createdAt:new Date().toISOString()});
-if(referredBy && referredBy!=="none"){try{const snap=await db.ref('users').orderByChild('referralCode').equalTo(referredBy).once('value');snap.forEach(child=>{if(child.key!==uid){db.ref('users/'+child.key).update({balance:safeNum(child.val().balance,0)+0.20,referrals:safeNum(child.val().referrals,0)+1});}});}catch(e){}}
-showOk("✅ Account created successfully! Entering...");pushNotif("Account Created","Welcome "+name+"!");
-}else{await auth.signInWithEmailAndPassword(email,password);showOk("✅ Login successful! Entering...");}
-}catch(e){
-if(e && e.code==="auth/email-already-in-use"){markError('email-input','This Email already has an account! Please Login instead');return;}
-else if(e && e.code==="auth/invalid-credential"){markError('email-input','Email or Password is wrong!');document.getElementById('password-input').classList.add('input-error');setMsg('password-input','❌ Password is wrong!','err');return;}
-else if(e && e.code==="auth/user-not-found"){markError('email-input','No account found! Please Register first');return;}
-else if(e && e.code==="auth/wrong-password"){markError('password-input','Wrong Password! Please try again');return;}
-else if(e && e.code==="auth/network-request-failed"){showErr("❌ Internet problem! Turn on Internet and try again.");return;}
-else if(e && e.message) showErr("❌ "+e.message);
-else showErr("❌ Something went wrong. Please try again.");
-}finally{const btn=document.getElementById('auth-submit-btn');if(btn){btn.disabled=false;btn.innerText=isRegisterMode?"Register":"Login";}isBusy=false;}
-}
-auth.onAuthStateChanged(user=>{try{if(user){currentUser=user;document.getElementById('auth-section').classList.add('hidden');document.getElementById('dashboard-section').classList.remove('hidden');document.getElementById('user-header-info').classList.remove('hidden');document.getElementById('bottomNav').classList.remove('hidden');document.getElementById('bellBtn').classList.remove('hidden');document.getElementById('newsTicker').classList.remove('hidden');document.getElementById('user-email-display').innerText=user.email;loadLiveNews();loadAdminNotifications();loadPaymentHistory();loadLeaderboard();loadChat();db.ref('users/'+user.uid).on('value',snap=>{const d=snap.val();if(!d) return;userData=d;currentBalance=safeNum(d.balance,0);document.getElementById('user-balance').innerText=currentBalance.toFixed(2);document.getElementById('my-ref-code').value=d.referralCode||"";document.getElementById('ref-count').innerText=d.referrals||0;document.getElementById('acc-name').innerText=d.name||"-";document.getElementById('acc-email').innerText=d.email||"-";document.getElementById('acc-device').innerText=(d.deviceId||DEVICE_ID).substring(0,18)+"...";document.getElementById('acc-code').innerText=d.referralCode||"-";document.getElementById('acc-balance').innerText="$"+currentBalance.toFixed(2);document.getElementById('acc-earned').innerText="$"+safeNum(d.totalEarned,0).toFixed(2);document.getElementById('acc-withdrawn').innerText="$"+safeNum(d.totalWithdrawn,0).toFixed(2);document.getElementById('acc-joined').innerText=d.joined||"-";document.getElementById('edit-name').value=d.name||"";});}else{currentUser=null;userData={};currentBalance=0;document.getElementById('auth-section').classList.remove('hidden');document.getElementById('dashboard-section').classList.add('hidden');document.getElementById('user-header-info').classList.add('hidden');document.getElementById('bottomNav').classList.add('hidden');document.getElementById('bellBtn').classList.add('hidden');document.getElementById('newsTicker').classList.add('hidden');document.getElementById('notifPanel').classList.add('hidden');}}catch(e){}});
-async function claimDailyBonus(){try{if(!currentUser) return alert("Please Register / Login First!");const today=new Date().toDateString();if(userData.lastDailyBonus===today) return alert("Already claimed today!");await db.ref('users/'+currentUser.uid).update({balance:currentBalance+0.05,totalEarned:safeNum(userData.totalEarned,0)+0.05,lastDailyBonus:today});pushNotif("Daily Bonus","You got +$0.05");alert("Bonus Added +$0.05");}catch(e){alert("Please try again!");}}
-async function completeTask(amount,name){try{if(!currentUser) return alert("Please Register / Login First!");const amt=safeNum(amount,0);if(amt<=0) return;await db.ref('users/'+currentUser.uid).update({balance:currentBalance+amt,totalEarned:safeNum(userData.totalEarned,0)+amt});pushNotif("Task Completed","You earned +$"+amt.toFixed(2));alert("Task Done! +$"+amt.toFixed(2));}catch(e){alert("Please try again!");}}
-async function sendChat(){try{if(!currentUser) return alert("Please Login First!");const inp=document.getElementById('chat-input');const txt=(inp.value||"").trim();if(!txt){inp.classList.add('input-error');alert("Please type your message!");return;}inp.classList.remove('input-error');await db.ref('chats/'+currentUser.uid).push({msg:txt,from:"user",time:new Date().toLocaleTimeString()});inp.value="";}catch(e){alert("Please try again!");}}
-async function loadChat(){if(!currentUser) return;try{db.ref('chats/'+currentUser.uid).limitToLast(20).on('value',snap=>{let html='<div class="msg-admin">Hello! How can we help you?<span class="msg-time">Support Team</span></div>';snap.forEach(c=>{const v=c.val();if(v.from==="user") html+=`<div class="msg-user">${v.msg}<span class="msg-time">${v.time||""}</span></div>`;else html+=`<div class="msg-admin">${v.msg}<span class="msg-time">${v.time||""}</span></div>`;});document.getElementById('chatBox').innerHTML=html;document.getElementById('chatBox').scrollTop=10000;});}catch(e){}}
-async function requestWithdraw(){try{if(!currentUser) return alert("Please Register / Login First!");clearMarkOne('withdraw-account');clearMarkOne('withdraw-amount');const method=document.getElementById('withdraw-method').value||"Bkash";const account=(document.getElementById('withdraw-account').value||"").trim();const amount=safeNum(document.getElementById('withdraw-amount').value,0);if(!account){markError('withdraw-account','Account Number is empty! Enter Bkash/Nagad number');return;}if(account.length<5){markError('withdraw-account','Account Number is wrong! Need 5+ digits');return;}if(!amount||amount<2){markError('withdraw-amount','Amount is wrong! Minimum is $2.00');return;}if(amount>currentBalance){markError('withdraw-amount','Insufficient Balance! Your Balance: $'+currentBalance.toFixed(2));return;}await db.ref('withdraws').push({uid:currentUser.uid,email:currentUser.email,amount:amount,method:method,account:account,status:"pending",time:new Date().toISOString()});await db.ref('users/'+currentUser.uid).update({balance:currentBalance-amount,totalWithdrawn:safeNum(userData.totalWithdrawn,0)+amount});markOk('withdraw-account','Withdraw request sent');markOk('withdraw-amount','Withdraw request sent');pushNotif("Withdraw Request","Your $"+amount+" withdraw is Pending. Check My Account > Payment History.");alert("Withdraw request sent! Status: PENDING. Check My Account for updates.");loadPaymentHistory();switchTab('account');}catch(e){alert("Please try again! Check Internet.");}}
-function getStatusBadge(status){const s=(status||"pending").toLowerCase();if(s==="approved"||s==="paid"||s==="success") return '<span class="badge-approved">✅ Approved / Paid</span>';if(s==="rejected"||s==="failed") return '<span class="badge-rejected">❌ Rejected</span>';return '<span class="badge-pending">⏳ Pending</span>';}
-async function loadPaymentHistory(){if(!currentUser) return;try{const snap=await db.ref('withdraws').orderByChild('uid').equalTo(currentUser.uid).once('value');const list=[];snap.forEach(c=>{list.push(c.val());});list.reverse();const html=list.length?list.map(w=>`<div class="pay-item"><div style="display:flex;justify-content:space-between"><b>$${safeNum(w.amount,0).toFixed(2)} - ${w.method||""}</b>${getStatusBadge(w.status)}</div><div style="color:#666;margin-top:4px">Account: ${w.account||"-"}</div><div style="color:#999;font-size:12px">${w.time?new Date(w.time).toLocaleString():""}</div></div>`).join(''):`<p style="font-size:15px;color:#666">No payment yet.</p>`;document.getElementById('paymentHistory').innerHTML=html;document.getElementById('withdrawHistory').innerHTML=html;}catch(e){}}
-async function loadLeaderboard(){try{const snap=await db.ref('users').once('value');const arr=[];snap.forEach(c=>{const v=c.val();arr.push({name:v.name||"User",earned:safeNum(v.totalEarned,0),email:v.email||""});});arr.sort((a,b)=>b.earned-a.earned);const top=arr.slice(0,10);document.getElementById('leaderList').innerHTML=top.length?top.map((u,i)=>`<div class="leader-row"><div style="display:flex;align-items:center;gap:10px"><div class="rank ${i===0?'rank-1':i===1?'rank-2':i===2?'rank-3':''}">${i+1}</div><div><b>${u.name}</b><div style="font-size:13px;color:#666">${u.email.substring(0,3)}***</div></div></div><b style="color:#10b981">$${u.earned.toFixed(2)}</b></div>`).join(''):`<p>No users yet.</p>`;}catch(e){document.getElementById('leaderList').innerHTML="<p>Failed to load.</p>";}}
-function copyRefCode(){try{const i=document.getElementById('my-ref-code');i.select();document.execCommand('copy');alert("Referral code copied!");}catch(e){alert("Copy failed, please copy manually.");}}
-async function updateName(){try{const n=(document.getElementById('edit-name').value||"").trim();if(!n){markError('edit-name','Name is empty! Enter your Name');return;}if(n.length<2){markError('edit-name','Name too short! Need 2+ characters');return;}await db.ref('users/'+currentUser.uid).update({name:n});markOk('edit-name','Name updated!');alert("Name updated!");}catch(e){alert("Please try again!");}}
-async function resetPassword(){try{if(!currentUser) return;await auth.sendPasswordResetEmail(currentUser.email);alert("Password reset email sent!");}catch(e){alert("Failed to send email, please try again.");}}
-function logout(){try{auth.signOut();}catch(e){location.reload();}}
-</script>
-</body>
-</html>
+<div class="card"><h3>📜
